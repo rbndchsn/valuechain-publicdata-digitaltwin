@@ -163,8 +163,16 @@ body.dark .report a{color:#0099CC}
 body.dark .report .emptycard{color:#666666;border-color:#999999}
 @media screen{
 .top{padding-right:96px}
+.screening,.bar.screening .cnt{color:#607183}
+body.dark .screening,body.dark .bar.screening .cnt{color:#B2C1CF}
+.screening small{font-size:11px;font-weight:400;margin-left:5px}
+.bar.screening .lab{white-space:normal;overflow-wrap:anywhere}
+.bar.screening .fill{background:#91ACBE}
+body.dark .bar.screening .fill{background:#829AAC}
+.bar.screening.sel .fill{background:#819965}
+body.dark .bar.screening.sel .fill{background:#A3BA89}
 .ai-corner{position:absolute;top:0;right:0;width:114px;height:114px;overflow:hidden;pointer-events:none}
-.ai-ribbon{position:absolute;top:32px;right:-44px;width:180px;height:28px;box-sizing:border-box;transform:rotate(45deg);background:#C41828;color:#FFF;border:1px solid #FFF;font:bold 12px Arial,sans-serif;letter-spacing:.5px;cursor:pointer;pointer-events:auto}
+.ai-ribbon{position:absolute;top:32px;right:-44px;width:180px;height:28px;box-sizing:border-box;transform:rotate(45deg);background:#542184;color:#FFF;border:1px solid #FFF;font:bold 12px Arial,sans-serif;letter-spacing:.5px;cursor:pointer;pointer-events:auto}
 .ai-ribbon:focus-visible{outline:2px solid #FFF;outline-offset:-5px}
 }
 @media screen and (max-width:700px){
@@ -282,6 +290,11 @@ function values(key){
   return Object.keys(seen).sort(function(a, b){ var oa = order[a] === undefined ? 5 : order[a], ob = order[b] === undefined ? 5 : order[b]; return oa - ob || (a < b ? -1 : a > b ? 1 : 0); });
 }
 
+function markScreening(row, label, key, value){
+  if (key !== 'commodity' || !/^(Cocoa|Cacao|Coffee|Nuts|Pork|Poultry|Seafood)$/i.test(value)) return;
+  row.classList.add('screening');
+  label.appendChild(el('small', null, 'screening only'));
+}
 function renderFilters(){
   var box = document.getElementById('filters'); box.innerHTML = '';
   var q = el('input', {'class': 'search', placeholder: 'Search suppliers (name, L-number, contact, product)', 'aria-label': 'Search suppliers'});
@@ -300,6 +313,7 @@ function renderFilters(){
       var cb = el('input', {type: 'checkbox'}); cb.checked = set.indexOf(v) >= 0;
       cb.addEventListener('change', function(){ toggleFilter(f.key, v); });
       lab.appendChild(cb); lab.appendChild(document.createTextNode(' ' + v + ' (' + (counts[v] || 0) + ')'));
+      markScreening(lab, lab, f.key, v);
       p.appendChild(lab);
     });
     b.addEventListener('click', function(ev){ ev.stopPropagation(); var open = p.classList.contains('hidden'); closePanels(); if (open) p.classList.remove('hidden'); });
@@ -448,6 +462,7 @@ function vOverview(m){
     shown.forEach(function(v){
       var sel = (state.filters[f.key] || []).indexOf(v) >= 0;
       var b = el('div', {'class': 'bar' + (sel ? ' sel' : ''), title: (sel ? 'Remove filter ' : 'Filter by ') + v}, '<span class="lab">' + esc(v) + '</span><span class="track"><span class="fill" style="display:block;width:' + Math.round(100 * counts[v] / max) + '%"></span></span><span class="cnt">' + counts[v] + '</span>');
+      markScreening(b, b.querySelector('.lab'), f.key, v);
       b.addEventListener('click', function(){ toggleFilter(f.key, v); });
       c.appendChild(b);
     });
