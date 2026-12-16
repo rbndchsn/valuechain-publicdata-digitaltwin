@@ -161,6 +161,16 @@ body.dark .report .mk{background:#FBE9D9;color:#8F4700}
 body.dark .report .mk.v{background:#E8F0D9;color:#3D5C00}
 body.dark .report a{color:#0099CC}
 body.dark .report .emptycard{color:#666666;border-color:#999999}
+@media screen{
+.top{padding-right:96px}
+.ai-corner{position:absolute;top:0;right:0;width:114px;height:114px;overflow:hidden;pointer-events:none}
+.ai-ribbon{position:absolute;top:32px;right:-44px;width:180px;height:28px;box-sizing:border-box;transform:rotate(45deg);background:#C41828;color:#FFF;border:1px solid #FFF;font:bold 12px Arial,sans-serif;letter-spacing:.5px;cursor:pointer;pointer-events:auto}
+.ai-ribbon:focus-visible{outline:2px solid #FFF;outline-offset:-5px}
+}
+@media screen and (max-width:700px){
+.top{flex-wrap:wrap;justify-content:flex-end;gap:12px;padding:14px 16px}
+.titles{flex-basis:100%;box-sizing:border-box;padding-right:86px;min-height:76px}
+}
 @media print{
 @page{margin:14mm 12mm 18mm 12mm}
 body,body.dark{background:#FFFFFF;color:#333333}
@@ -176,6 +186,7 @@ table.rt thead{display:table-header-group}
 </style></head>
 <body class="dark">
 <header class="top"><div class="titles"><h1>Costco Value Chain: Supplier Market Intelligence Dashboard</h1><div class="sub">A public-data digital twin of the value chain, from ownership to emissions to opportunity.</div></div><div class="theme" role="group" aria-label="Colour scheme"><button id="themeLight" title="Light colour scheme">Light</button><button id="themeDark" title="Dark colour scheme">Dark</button></div><button id="legendBtn" class="btn" title="Marks, qualifiers, scales and colours">Legend</button></header>
+<div class="ai-corner noprint"><button type="button" class="ai-ribbon" aria-label="AI-ASSISTED — Open README">AI-ASSISTED</button></div>
 <div class="banner" id="banner"></div>
 <nav id="nav"></nav>
 <section id="filters"></section>
@@ -1335,6 +1346,7 @@ try { savedTheme = localStorage.getItem('costco-supplier-dashboard-theme'); } ca
 setTheme(savedTheme === 'light' ? 'light' : 'dark', false);
 document.getElementById('themeLight').addEventListener('click', function(){ setTheme('light', true); render(); });
 document.getElementById('themeDark').addEventListener('click', function(){ setTheme('dark', true); render(); });
+document.querySelector('.ai-ribbon').addEventListener('click', function(){ state.view = 'readme'; render(); });
 var lg = document.getElementById('legend');
 document.getElementById('legendBtn').addEventListener('click', function(ev){ ev.stopPropagation(); lg.innerHTML = legendHtml(); lg.classList.toggle('hidden'); var c = document.getElementById('legendClose'); if (c) c.addEventListener('click', function(){ lg.classList.add('hidden'); }); });
 lg.addEventListener('click', function(ev){ ev.stopPropagation(); });
